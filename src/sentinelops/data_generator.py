@@ -62,9 +62,12 @@ HOSTS = [
 ]
 SERVER_HOSTS = ["srv-files-demo", "srv-db-demo", "srv-web-demo", "vpn-gw-demo"]
 
-# Fixed start date so the output never depends on the real clock.
-START_TIME = pd.Timestamp("2025-01-01 00:00:00")
-N_DAYS = 7  # events are spread over one synthetic week
+# Rolling seven-day synthetic event window ending today.
+N_DAYS = 7
+START_TIME = (
+    pd.Timestamp.now().normalize()
+    - pd.Timedelta(days=N_DAYS - 1)
+)
 
 
 # --------------------------------------------------------------------------- #
